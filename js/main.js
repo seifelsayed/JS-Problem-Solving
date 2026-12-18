@@ -2,6 +2,7 @@
 
 // var name = window.prompt("Please enter your name");
 // var age = window.prompt("Please enter your age");
+// var birthYear = new Date().getFullYear() - Number(age);
 
 // console.log(
 //   "Hello " +
@@ -9,7 +10,8 @@
 //     "! " +
 //     "You are " +
 //     age +
-//     " years old and your were born around 2006",
+//     " years old and your were born around " +
+//     birthYear,
 // );
 
 // ---------------------------------------------------------
@@ -40,7 +42,7 @@
 
 // if (Number(number) % 2 == 0) {
 //   console.log(number + " is an even number");
-// } else if (Number(number) % 2 == 1) {
+// } else {
 //   console.log(number + " is an odd numer");
 // }
 
@@ -50,7 +52,9 @@
 
 // var time = window.prompt("Enter an hour");
 
-// if (Number(time) <= 11) {
+// if (Number(time) < 0 || Number(time) > 23) {
+//   console.log("Invalid hour, please enter a number between 0 and 23");
+// } else if (Number(time) <= 11) {
 //   console.log("Good morning!");
 // } else if (Number(time) <= 17) {
 //   console.log("Good afternoon!");
@@ -195,18 +199,20 @@
 
 // var regular;
 // var overtime = 0;
+// var overtimePay = 0;
 // var salary;
 
 // if (hoursWorked > 40) {
 //   regular = 40 * hourRate;
 //   overtime = hoursWorked - 40;
-//   salary = regular + overtime * hourRate * 1.5;
+//   overtimePay = overtime * hourRate * 1.5;
+//   salary = regular + overtimePay;
 // } else {
 //   regular = hoursWorked * hourRate;
 //   salary = regular;
 // }
 
-// console.log(`Regular: ${regular}, Overtime: ${overtime}, Total: ${salary}`);
+// console.log(`Regular: ${regular}, Overtime: ${overtimePay}, Total: ${salary}`);
 
 // ---------------------------------------------------------
 
@@ -234,11 +240,12 @@
 // var amount = Number(window.prompt("Enter amount"));
 // var tax = amount * 0.1;
 // var discount = 0;
-// var finalPrice = amount + tax - discount;
 
 // if (amount > 100) {
 //   discount = amount * 0.05;
 // }
+
+// var finalPrice = amount + tax - discount;
 
 // console.log(
 //   `Subtotal: $${amount}, Tax: $${tax}, Discount: $${discount}, Final: $${finalPrice}`,
@@ -261,6 +268,7 @@
 //   case 2:
 //     amount = Number(window.prompt("Enter amount"));
 //     if (amount > 0 && amount <= balance) {
+//       balance = balance - amount;
 //       console.log("Withdraw successful. Balance: " + "$" + balance);
 //     } else {
 //       console.log("Invalid amount or insufficient balance");
